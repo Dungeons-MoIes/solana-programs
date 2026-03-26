@@ -11,12 +11,13 @@ module.exports = async function (provider: anchor.AnchorProvider) {
   const mapGeneratorProgram = anchor.workspace
     .MapGenerator as Program<MapGenerator>;
 
-  const admin = provider.wallet.publicKey;
+  const admin = new anchor.web3.PublicKey("683xCjLXxrYAYRtDLzhwXoZJfjZhzHCBYD4DTYYg3wZs");
 
   const [counterPda] = anchor.web3.PublicKey.findProgramAddressSync(
     [Buffer.from("session_counter")],
     sessionManagerProgram.programId,
   );
+
   const [mapConfigPda] = anchor.web3.PublicKey.findProgramAddressSync(
     [Buffer.from("map_config")],
     mapGeneratorProgram.programId,
